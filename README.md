@@ -4,7 +4,7 @@ Proyek ini dibuat untuk memenuhi Tugas Mandiri Terstruktur Mata Kuliah **Visuali
 
 * **Nama:** Rafi Cipameumpeuk
 * **NIM:** 220660121116
-* **Live App URL:** [Isi URL Streamlit setelah deploy]
+* **Live App URL:** https://vdi-pariwisata-pipeline-fga8p3pjx9cvqcbn9kgg3m.streamlit.app/
 
 ## Arsitektur Multi-DBMS
 Aplikasi ini menggabungkan dua sistem basis data berbeda pada level aplikasi:
