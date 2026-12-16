@@ -2,7 +2,7 @@
 
 Proyek ini dibuat untuk memenuhi Tugas Mandiri Terstruktur Mata Kuliah **Visualisasi Data dan Informasi**.
 
-* **Nama:** Rafi Cipameumpeuk
+* **Nama:** Muhammad Rafi Rendhani
 * **NIM:** 220660121116
 * **Live App URL:** https://vdi-pariwisata-pipeline-fga8p3pjx9cvqcbn9kgg3m.streamlit.app/
 
