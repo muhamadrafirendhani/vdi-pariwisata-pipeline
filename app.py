@@ -3,6 +3,7 @@ import os
 import sqlite3
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 from sqlalchemy import create_engine
 
@@ -196,46 +197,10 @@ def load_supabase_data():
 @st.cache_data(ttl=300)
 def load_sqlite_data():
     """DBMS 2: Mengambil data master destinasi & geospasial dari SQLite lokal."""
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    db_dir = os.path.join(base_dir, "database")
-    os.makedirs(db_dir, exist_ok=True)
-    db_path = os.path.join(db_dir, "destinasi_local.db")
-
+    db_path = os.path.join("database", "destinasi_local.db")
     conn = sqlite3.connect(db_path)
-    cursor = conn.cursor()
-
-    # Auto-seed jika tabel belum terbaca di server cloud
-    cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='destinasi_master';")
-    if cursor.fetchone() is None:
-        cursor.execute("""
-            CREATE TABLE IF NOT EXISTS destinasi_master (
-                destinasi_id INTEGER PRIMARY KEY,
-                nama_destinasi TEXT NOT NULL,
-                provinsi TEXT NOT NULL,
-                kategori TEXT NOT NULL,
-                harga_tiket INTEGER NOT NULL,
-                latitude REAL NOT NULL,
-                longitude REAL NOT NULL
-            )
-        """)
-        data_destinasi = [
-            (1, "Candi Borobudur", "Jawa Tengah", "Budaya", 50000, -7.6079, 110.2038),
-            (2, "Pantai Kuta", "Bali", "Bahari", 15000, -8.7185, 115.1686),
-            (3, "Kawah Putih", "Jawa Barat", "Alam", 30000, -7.1662, 107.4021),
-            (4, "Gunung Bromo", "Jawa Timur", "Alam", 35000, -7.9425, 112.9530),
-            (5, "Raja Ampat", "Papua Barat Daya", "Bahari", 150000, -0.2346, 130.5079),
-            (6, "Taman Mini Indonesia Indah", "DKI Jakarta", "Budaya", 25000, -6.3024, 106.8952),
-            (7, "Danau Toba", "Sumatera Utara", "Alam", 20000, 2.6845, 98.8756),
-            (8, "Malioboro", "DI Yogyakarta", "Kuliner & Belanja", 10000, -7.7926, 110.3658),
-        ]
-        cursor.executemany("""
-            INSERT INTO destinasi_master
-            (destinasi_id, nama_destinasi, provinsi, kategori, harga_tiket, latitude, longitude)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, data_destinasi)
-        conn.commit()
-
-    df_destinasi = pd.read_sql("SELECT * FROM destinasi_master;", conn)
+    query = "SELECT * FROM destinasi_master;"
+    df_destinasi = pd.read_sql(query, conn)
     conn.close()
     return df_destinasi
 
@@ -315,6 +280,7 @@ total_pengunjung = int(df_filtered["jumlah_pengunjung"].sum())
 avg_rating = df_filtered["rating"].mean()
 jumlah_destinasi = df_filtered["nama_destinasi"].nunique()
 
+# Format Rupiah ringkas biar rapi di card
 def format_rupiah_short(val):
     if val >= 1_000_000_000:
         return f"Rp {val/1_000_000_000:,.2f} M"
